@@ -32,7 +32,10 @@ const register = (game) => {
         .extension(Agreement_1.agreements)
         .entries()
         .filter((agreement) => (0, allies_1.enemyIn)(agreement) === player)
-        .forEach((agreement) => (0, agreeing_1.endAgreement)(game, agreement, { brokenBy: null, reason: 'defeated' })))));
+        .forEach((agreement) => (0, agreeing_1.endAgreement)(game, agreement, {
+        brokenBy: null,
+        reason: 'defeated',
+    })))));
 };
 exports.register = register;
 // The plugin loader imports each package for this side effect.
