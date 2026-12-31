@@ -1,4 +1,4 @@
-import { Agreement } from '@civ-clone/core-agreement/Agreement';
+import Agreement from '@civ-clone/core-agreement/Agreement';
 import Game from '@civ-clone/core-game/Game';
 import Player from '@civ-clone/core-player/Player';
 /** Whom an agreement is an alliance against, or `null` if it isn't one. */

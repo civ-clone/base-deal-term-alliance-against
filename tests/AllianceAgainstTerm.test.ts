@@ -1,4 +1,8 @@
-import { DEFAULT_LENGTH, breakOff } from '@civ-clone/core-agreement/agreeing';
+import {
+  AgreementEnding,
+  DEFAULT_LENGTH,
+  breakOff,
+} from '@civ-clone/core-agreement/agreeing';
 import { alliancesAgainst, areAlliedAgainst, enemyIn } from '../allies';
 import AllianceAgainstTerm from '../AllianceAgainstTerm';
 import Criterion from '@civ-clone/core-rule/Criterion';
@@ -11,7 +15,8 @@ import Term from '@civ-clone/core-deal/Term';
 import TermInRules from '@civ-clone/core-deal/Rules/TermInRules';
 import TermValid from '@civ-clone/core-deal/Rules/TermValid';
 import TurnStart from '@civ-clone/core-player/Rules/TurnStart';
-import { agreements } from '@civ-clone/core-agreement/Agreement';
+import AgreementEnded from '@civ-clone/core-agreement/Rules/AgreementEnded';
+import { Agreement, agreements } from '@civ-clone/core-agreement/Agreement';
 import { brokenAgreements } from '@civ-clone/core-agreement/BrokenAgreement';
 import { carryOut } from '@civ-clone/core-deal/carryOut';
 import { checkDeal } from '@civ-clone/core-deal/settle';
@@ -144,7 +149,17 @@ describe('AllianceAgainstTerm', (): void => {
     await carryOut(alliance(one, two, three), game.rules);
     await carryOut(alliance(one, two, four), game.rules);
     await carryOut(new Deal(one, two, new LoanTerm(one, two)), game.rules);
+    const reasons: string[] = [];
+
+    game.rules.register(
+      new AgreementEnded(
+        new Effect((_: Agreement, { reason }: AgreementEnding): void => {
+          reasons.push(reason);
+        })
+      )
+    );
     game.rules.process(Defeated, three, null);
+    expect(reasons).eql(['enemy-defeated']);
 
     expect(game.extension(agreements).entries().map(enemyIn)).eql([four, null]);
     expect(game.extension(brokenAgreements).entries()).length(0);
