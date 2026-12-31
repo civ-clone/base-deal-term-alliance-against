@@ -68,7 +68,7 @@ export const register = (game: Game): void => {
           .forEach((agreement) =>
             endAgreement(game, agreement, {
               brokenBy: null,
-              reason: 'defeated',
+              reason: 'enemy-defeated',
             })
           )
       )

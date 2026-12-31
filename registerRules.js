@@ -34,7 +34,7 @@ const register = (game) => {
         .filter((agreement) => (0, allies_1.enemyIn)(agreement) === player)
         .forEach((agreement) => (0, agreeing_1.endAgreement)(game, agreement, {
         brokenBy: null,
-        reason: 'defeated',
+        reason: 'enemy-defeated',
     })))));
 };
 exports.register = register;
