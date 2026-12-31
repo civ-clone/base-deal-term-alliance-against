@@ -5,12 +5,12 @@ import Term from '@civ-clone/core-deal/Term';
  *  deal has it from each of them, against the same player, or not at all.
  */
 export declare class AllianceAgainstTerm extends Term {
-    private _against;
-    constructor(from: Player, to: Player, against: Player);
-    /** Whom the two are to fight. */
-    against(): Player;
-    isSameAs(other: Term): boolean;
-    isTreaty(): boolean;
-    runs(): boolean;
+  private _against;
+  constructor(from: Player, to: Player, against: Player);
+  /** Whom the two are to fight. */
+  against(): Player;
+  isSameAs(other: Term): boolean;
+  isTreaty(): boolean;
+  runs(): boolean;
 }
 export default AllianceAgainstTerm;
